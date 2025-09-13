@@ -1,0 +1,66 @@
+body {
+    background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+    min-height: 100vh;
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#registrationForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: #fff;
+    padding: 32px 28px;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    min-width: 320px;
+}
+
+label {
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+input {
+    padding: 8px 10px;
+    border: 1px solid #b0c4de;
+    border-radius: 6px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input:focus {
+    border-color: #5b9bd5;
+}
+
+button {
+    padding: 10px 0;
+    background: #5b9bd5;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background: #4178be;
+}
+
+#error {
+    margin-top: 12px;
+    color: #d32f2f;
+    font-size: 0.95rem;
+    text-align: center;
+    min-height: 20px;
+}
+
+.hidden {
+    display: none;
+}

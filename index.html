@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма реєстрації</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <form id="registrationForm">
+        <label for="name">Ім'я:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Електронна пошта:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="password">Пароль:</label>
+        <input type="password" id="password" name="password" required>
+
+        <label for="birthDate">Дата народження:</label>
+        <input type="date" id="birthDate" name="birthDate" required>
+
+        <label for="position">Посада/Роль:</label>
+        <input type="text" id="position" name="position" required>
+
+        <p>Чи відвідували ви раніше наші заходи?</p>
+        <label>
+            <input type="radio" name="visited" value="так" required> Так
+        </label>
+        <label>
+            <input type="radio" name="visited" value="ні" required> Ні
+        </label>
+
+        <div id="eventContainer" class="hidden">
+            <label for="eventName">Назвіть захід, який ви відвідували:</label>
+            <input type="text" id="eventName" name="eventName">
+        </div>
+
+        <button type="submit">Зареєструватися</button>
+    </form>
+    <div id="error"></div>
+    <script>
+        const form = document.getElementById('registrationForm');
+        const errorDiv = document.getElementById('error');
+        const visitedRadios = document.getElementsByName('visited');
+        const eventContainer = document.getElementById('eventContainer');
+        const eventNameInput = document.getElementById('eventName');
+
+        visitedRadios.forEach(radio => {
+            radio.addEventListener('change', () => {
+                if (radio.value === 'так') {
+                    eventContainer.classList.remove('hidden');
+                    eventNameInput.required = true;
+                } else {
+                    eventContainer.classList.add('hidden');
+                    eventNameInput.required = false;
+                }
+            });
+        });
+
+        function getAge(dateString) {
+            const today = new Date();
+            const birthDate = new Date(dateString);
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const m = today.getMonth() - birthDate.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            return age;
+        }
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            errorDiv.textContent = '';
+
+            const birthDateVal = document.getElementById('birthDate').value;
+            const age = getAge(birthDateVal);
+            if (age < 18) {
+                errorDiv.textContent = 'Вам має бути не менше 18 років!';
+                return;
+            }
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const position = document.getElementById('position').value;
+            const visited = [...visitedRadios].find(r => r.checked)?.value;
+            const eventName = eventNameInput.value;
+
+            const data = {
+                name,
+                email,
+                password,
+                birthDate: birthDateVal,
+                age,
+                position,
+                visited,
+                eventName: visited === 'так' ? eventName : null
+            };
+
+            console.log(data); 
+            alert('Форма успішно заповнена!');
+        });
+    </script>
+
+</body>
+
+</html>
